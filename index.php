@@ -3,6 +3,7 @@
     session_start();
     
     $filesAbsolutePath = '/home/TDIW/tdiw-a13/public_html/uploadedFiles/';
+    $filesPublicPath = '/uploadedFiles/';
 
     $accio = $_GET['accio'] ?? NULL;
 
