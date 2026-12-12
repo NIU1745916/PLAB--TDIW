@@ -6,5 +6,5 @@ $q = filter_input(INPUT_POST, 'quantitat', FILTER_VALIDATE_INT);
 if ($id && $q && $q >= 1 && $q <= 99 && isset($_SESSION['carrito'][$id])) {
     $_SESSION['carrito'][$id] = $q;
 }
-header('Location: cistella.php');
+header('Location: index.php?accio=cistella');
 exit;

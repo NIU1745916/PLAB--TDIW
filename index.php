@@ -37,6 +37,12 @@
         case 'cercar_productes':
             $pagina = 'resource_cercar_productes.php';
             break;
+        case 'modificar_cistella':
+            $pagina = 'resource_modificar_cistella.php';
+            break;
+        case 'eliminar_cistella':
+            $pagina = 'resource_eliminar_cistella.php';
+            break;
         default:
             $pagina = 'resource_portada.php';
             break;
