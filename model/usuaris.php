@@ -61,3 +61,17 @@
 
         return $usuari;
     }
+    function actualitzar_perfil($userId, $nom, $cognoms, $email, $codi_postal, $direccio, $aniversari, $url_imatge)
+    {
+        $conn = connectaBd();
+
+        $sql = 'UPDATE usuari SET nom = $1, cognoms = $2, email = $3, codi_postal = $4, direccio = $5, aniversari = $6, img_url = $7 WHERE id_user = $8';
+
+        $result = pg_query_params($conn, $sql, [$nom, $cognoms, $email, $codi_postal, $direccio, $aniversari ?: null, $url_imatge ?: null, (int)$userId]);
+
+        if ($result === false) {
+            return false;
+        }
+
+        return true;
+    }

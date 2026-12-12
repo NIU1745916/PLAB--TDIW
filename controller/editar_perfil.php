@@ -66,7 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         $ok = actualitzar_perfil((int)$userId, $nom, $cognoms, $email,
-            $codi_postal, $direccio, $aniversari ?: null, $nomImatge);
+            $codi_postal, $direccio, $aniversari ?: null, $img_url = $nomImatge ?: null);
         if ($ok) {
             $_SESSION['USER'] = $updatedSessionJson;
             $actualitzat = true;
