@@ -2,6 +2,8 @@
     ob_start();
     session_start();
     
+    $filesAbsolutePath = '/home/TDIW/tdiw-a13/public_html/uploadedFiles/';
+
     $accio = $_GET['accio'] ?? NULL;
 
     $pagina = NULL;

@@ -47,6 +47,7 @@ CREATE TABLE usuari
   id_user     integer GENERATED ALWAYS AS IDENTITY,
   nom         text    NOT NULL,
   cognoms     text   ,
+  img_url     text   ,
   aniversari  DATE   ,
   email       text    NOT NULL,
   password    text    NOT NULL,

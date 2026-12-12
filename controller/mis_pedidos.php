@@ -1,10 +1,14 @@
 <?php
 if (session_status() !== PHP_SESSION_ACTIVE) session_start();
-if (empty($_SESSION['USER'])) { header('Location: ../index.php?accio=login'); exit; }
+$user = $_SESSION['USER'] ?? null;
+if (is_string($user)) {
+    $user = json_decode($user, true);
+}
+$userId = is_array($user) ? filter_var($user['user_id'] ?? null, FILTER_VALIDATE_INT) : false;
+if (!$userId) { header('Location: ../index.php?accio=login'); exit; }
 require_once __DIR__ . '/../model/comandes.php';
-$files = get_comandes_usuari((int)$_SESSION['USER']);
+$files = get_comandes_usuari((int)$userId);
 $comandes = [];
 foreach ($files as $fila) $comandes[$fila['id_comanda']][] = $fila;
-#require __DIR__ . '/../resource_menu.php';
+
 require __DIR__ . '/../views/mis_pedidos.php';
-#require __DIR__ . '/../resource_footer.php';

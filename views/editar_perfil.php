@@ -2,6 +2,18 @@
     <section class="edit-profile-card">
         <h2>Editar perfil</h2>
 
+        <?php if ($actualitzat): ?>
+            <p role="status">Perfil actualitzat correctament.</p>
+        <?php endif; ?>
+
+        <?php if ($errors): ?>
+            <ul role="alert">
+                <?php foreach ($errors as $error): ?>
+                    <li><?= htmlspecialchars($error) ?></li>
+                <?php endforeach; ?>
+            </ul>
+        <?php endif; ?>
+
         <?php if (!empty($usuari['imatge_perfil'])): ?>
             <div class="edit-profile-avatar">
                 <img
@@ -11,7 +23,7 @@
         <?php endif; ?>
 
         <form class="edit-profile-form"
-              action="editar_perfil.php"
+              action="index.php?accio=editar_perfil"
               method="POST"
               enctype="multipart/form-data">
 
