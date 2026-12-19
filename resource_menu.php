@@ -1,5 +1,24 @@
 <?php
 $base = '/';
+$usuariMenu = null;
+
+if (!empty($_SESSION['USER'])) {
+    require_once __DIR__ . '/model/usuaris.php';
+
+    $sessionUser = $_SESSION['USER'];
+
+    if (is_string($sessionUser)) {
+        $sessionUser = json_decode($sessionUser, true);
+    }
+
+    $userId = is_array($sessionUser)
+        ? filter_var($sessionUser['user_id'] ?? null, FILTER_VALIDATE_INT)
+        : false;
+
+    if ($userId) {
+        $usuariMenu = get_usuari_per_id((int)$userId);
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="es">
@@ -33,8 +52,21 @@ $base = '/';
         </div>
     </div>
     <h1><a href="<?= $base ?>index.php">Veleria</a></h1>
-    <form action="<?= $base ?>index.php?accio=cercar_productes" method="POST"> <!-- wtf? -->
+    <form class="buscador"
+        action="<?= $base ?>index.php?accio=cercar_productes"
+        method="POST">
         <input type="search" name="cerca" placeholder="Buscar productes">
         <button type="submit">Buscar</button>
     </form>
+
+    <?php if ($usuariMenu): ?>
+        <a class="perfil-header"
+        href="<?= $base ?>index.php?accio=editar_perfil"
+        title="Editar perfil">
+
+            <img
+                src="<?= $base ?>uploadedFiles/<?= htmlspecialchars(rawurlencode($usuariMenu['img_url'] ?? 'default.jpeg')) ?>"
+                alt="Mi perfil">
+        </a>
+    <?php endif; ?>
 </header>

@@ -535,4 +535,155 @@ footer {
 }
 
 
+/* =====================================
+   EDITAR PERFIL
+===================================== */
 
+.edit-profile-page {
+    background-color: #fae9dc;
+    padding: 35px 8%;
+}
+
+.edit-profile-card {
+    max-width: 750px;
+    margin: 0 auto;
+    padding: 30px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(29, 28, 43, 0.12);
+}
+
+.edit-profile-card h2 {
+    color: #1d1c2b;
+    margin-bottom: 25px;
+}
+
+.edit-profile-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.edit-profile-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.edit-profile-form .field.full {
+    grid-column: 1 / -1;
+}
+
+.edit-profile-form label {
+    font-weight: bold;
+    color: #1d1c2b;
+}
+
+.edit-profile-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.edit-profile-form input:focus {
+    outline: 2px solid #b98b61;
+    border-color: #b98b61;
+}
+
+.edit-profile-form button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 6px;
+    background-color: #b98b61;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.edit-profile-form button:hover {
+    background-color: #966b45;
+}
+
+.edit-profile-form .avatar-perfil {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 600px) {
+    .edit-profile-form {
+        grid-template-columns: 1fr;
+    }
+
+    .edit-profile-card {
+        padding: 20px;
+    }
+}
+
+
+
+/* =====================================
+   BUSCADOR Y FOTO DE PERFIL EN HEADER
+===================================== */
+
+header .buscador {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+header .buscador input {
+    width: 220px;
+    height: 35px;
+    padding: 8px;
+    border-radius: 5px;
+}
+
+header .buscador button {
+    height: 35px;
+    padding: 5px 12px;
+    border: none;
+    border-radius: 5px;
+    background-color: #b98b61;
+    color: white;
+    cursor: pointer;
+}
+
+.perfil-header {
+    margin-left: 18px;
+    flex-shrink: 0;
+    display: block;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid #b98b61;
+}
+
+.perfil-header img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.perfil-header:hover {
+    border-color: white;
+}
+
+@media (max-width: 600px) {
+    header .buscador input {
+        width: 120px;
+    }
+
+    .perfil-header {
+        width: 35px;
+        height: 35px;
+        margin-left: 8px;
+    }
+}

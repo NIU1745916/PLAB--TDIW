@@ -1,4 +1,4 @@
-<main class="edit-profile-page">
+<main class="contingut edit-profile-page">
     <section class="edit-profile-card">
         <h2>Editar perfil</h2>
 

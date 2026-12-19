@@ -3,5 +3,5 @@
     <?php if ($id_comanda): ?><p>El número de comanda és #<?= (int)$id_comanda ?>.</p><?php endif; ?>
     <p>Gràcies per comprar a la nostra botiga.</p>
     <a href="<?= $base ?>index.php">Tornar a la botiga</a>
-    <a href="<?= $base ?>controller/mis_pedidos.php">Veure les meves comandes</a>
+    <a href="<?= $base ?>index.php?accio=mis_pedidos">Veure les meves comandes</a>
 </main>
