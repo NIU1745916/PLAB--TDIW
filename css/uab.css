@@ -464,6 +464,19 @@ footer {
     background-color: #966b45;
 }
 
+/* =====================================
+   PERFIL
+===================================== */
+
+.avatar-perfil {
+    width: 300px;
+    height: 300px;
+
+    border-radius: 50%;
+    object-fit: cover;
+    display: block;
+    border: 1px solid black;
+}
 
 /* =====================================
    ACCESIBILIDAD
@@ -520,3 +533,6 @@ footer {
     border-radius: 30px;
     display: block;
 }
+
+
+

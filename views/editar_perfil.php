@@ -64,6 +64,7 @@
             </div>
 
             <div class="field full">
+                <img class='avatar-perfil' src="<?= $filesPublicPath ?><?= $usuari['img_url'] ?? 'default.jpeg' ?>" alt="<?= $usuari['nom'] ?>"/>
                 <label for="profile_image">Imatge de perfil</label>
                 <input id="profile_image" type="file" name="profile_image"
                        accept="image/jpeg,image/png,image/webp">

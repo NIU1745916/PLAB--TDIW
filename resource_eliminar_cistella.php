@@ -1,2 +1,3 @@
 <?php
-require __DIR__ . '/controller/elliminar_cistella.php';
+require_once __DIR__ . '/controller/eliminar_cistella.php';
+?>
