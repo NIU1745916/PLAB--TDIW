@@ -46,6 +46,19 @@
             </div>
 
             <div class="field">
+                <label for="password">Nova contrasenya</label>
+                <input id="password" type="password" name="password"
+                       minlength="8" autocomplete="new-password">
+                <small>Deixa-la en blanc per mantenir la contrasenya actual.</small>
+            </div>
+
+            <div class="field">
+                <label for="password_confirmation">Confirma la nova contrasenya</label>
+                <input id="password_confirmation" type="password" name="password_confirmation"
+                       minlength="8" autocomplete="new-password">
+            </div>
+
+            <div class="field">
                 <label for="codi_postal">Codi postal</label>
                 <input id="codi_postal" name="codi_postal"
                        value="<?= htmlspecialchars($usuari['codi_postal'] ?? '') ?>">

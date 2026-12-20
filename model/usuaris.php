@@ -61,13 +61,13 @@
 
         return $usuari;
     }
-    function actualitzar_perfil($userId, $nom, $cognoms, $email, $codi_postal, $direccio, $aniversari, $img_url)
+    function actualitzar_perfil($userId, $nom, $cognoms, $email, $codi_postal, $direccio, $aniversari, $img_url, $password_hash = null)
     {
         $conn = connectaBd();
 
-        $sql = 'UPDATE usuari SET nom = $1, cognoms = $2, email = $3, codi_postal = $4, direccio = $5, aniversari = $6, img_url = $7 WHERE id_user = $8';
+        $sql = 'UPDATE usuari SET nom = $1, cognoms = $2, email = $3, codi_postal = $4, direccio = $5, aniversari = $6, img_url = $7, password = COALESCE($9, password) WHERE id_user = $8';
 
-        $result = pg_query_params($conn, $sql, [$nom, $cognoms, $email, $codi_postal, $direccio, $aniversari ?: null, $img_url ?: null, (int)$userId]);
+        $result = pg_query_params($conn, $sql, [$nom, $cognoms, $email, $codi_postal, $direccio, $aniversari ?: null, $img_url ?: null, (int)$userId, $password_hash]);
 
         if ($result === false) {
             return false;

@@ -24,17 +24,52 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $nom = trim($_POST['nom'] ?? '');
     $cognoms = trim($_POST['cognoms'] ?? '');
     $email = trim($_POST['email'] ?? '');
+    $password = $_POST['password'] ?? '';
+    $passwordConfirmation = $_POST['password_confirmation'] ?? '';
     $codi_postal = trim($_POST['codi_postal'] ?? '');
     $direccio = trim($_POST['direccio'] ?? '');
     $aniversari = $_POST['aniversari'] ?? '';
     $nomImatge = null;
     $fitxerMogut = null;
 
-    if ($nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) $errors[] = 'Nom i correu vàlids són obligatoris.';
-
+    if ($nom === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = 'Nom i correu vàlids són obligatoris.';
+    }
     $actual = get_usuari_per_email($email);
-    if ($actual && (int)$actual['id_user'] !== (int)$userId) $errors[] = 'Aquest correu ja està registrat.';
-    if ($actual === null) $errors[] = 'No s’ha pogut comprovar el correu.';
+    if ($actual && (int)$actual['id_user'] !== (int)$userId) {
+        $errors[] = 'Aquest correu ja està registrat.';
+    }
+    if ($actual === null)  {
+        $errors[] = 'No s’ha pogut comprovar el correu.';
+    }
+
+    if ($nom === '' || $cognoms === '' || $codi_postal === '' || $direccio === '' || $aniversari === '') {
+        $errors[] = "Omple tots els camps.";
+    }
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $errors[] = "El correu no és vàlid.";
+    }
+    if (!is_string($password) || !is_string($passwordConfirmation)) {
+        $errors[] = 'Les dades de la contrasenya no són vàlides.';
+        $password = '';
+        $passwordConfirmation = '';
+    } elseif ($password !== '') {
+        if (strlen($password) < 8) {
+            $errors[] = 'La contrasenya ha de tenir almenys 8 caràcters.';
+        }
+        if (!hash_equals($password, $passwordConfirmation)) {
+            $errors[] = 'Les contrasenyes no coincideixen.';
+        }
+    }
+    if (strlen($direccio) > 30) {
+        $errors[] = "La direcció no pot tenir més de 30 caràcters.";
+    }
+    if (strlen($codi_postal) != 8) {
+        $errors[] = "El codi postal ha de tenir 8 caràcters";
+    }
+    if (!is_numeric($codi_postal)) {
+        $errors[] = "El codi postal ha de ser números";
+    }
 
     if (isset($_FILES['profile_image']) && !empty($_FILES['profile_image'])) {
         $file = $_FILES['profile_image'];
@@ -54,6 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$errors) {
+        $passwordHash = $password === '' ? null : password_hash($password, PASSWORD_DEFAULT);
         $updatedSession = $sessionUser;
         $updatedSession['user_name'] = $nom;
         $updatedSession['user_email'] = $email;
@@ -66,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (!$errors) {
         $ok = actualitzar_perfil((int)$userId, $nom, $cognoms, $email,
-            $codi_postal, $direccio, $aniversari ?: null, $img_url = $nomImatge ?: null);
+            $codi_postal, $direccio, $aniversari ?: null, $img_url = $nomImatge ?: null, $passwordHash);
         if ($ok) {
             $_SESSION['USER'] = $updatedSessionJson;
             $actualitzat = true;
