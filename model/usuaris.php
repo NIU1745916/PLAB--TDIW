@@ -61,17 +61,64 @@
 
         return $usuari;
     }
-    function actualitzar_perfil($userId, $nom, $cognoms, $email, $codi_postal, $direccio, $aniversari, $img_url, $password_hash = null)
-    {
-        $conn = connectaBd();
 
-        $sql = 'UPDATE usuari SET nom = $1, cognoms = $2, email = $3, codi_postal = $4, direccio = $5, aniversari = $6, img_url = $7, password = COALESCE($9, password) WHERE id_user = $8';
+    
+function actualitzar_perfil($id, $nom, $cognoms, $email, $codi_postal, $direccio, $aniversari, $img_url, $passwordHash) {
+    global $conn;
 
-        $result = pg_query_params($conn, $sql, [$nom, $cognoms, $email, $codi_postal, $direccio, $aniversari ?: null, $img_url ?: null, (int)$userId, $password_hash]);
+    if ($passwordHash !== null) {
+        $sql = "UPDATE usuaris SET
+            nom = ?,
+            cognoms = ?,
+            email = ?,
+            codi_postal = ?,
+            direccio = ?,
+            aniversari = ?,
+            img_url = ?,
+            password = ?
+            WHERE id_user = ?";
 
-        if ($result === false) {
-            return false;
-        }
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param(
+            "ssssssssi",
+            $nom,
+            $cognoms,
+            $email,
+            $codi_postal,
+            $direccio,
+            $aniversari,
+            $img_url,
+            $passwordHash,
+            $id
+        );
 
-        return true;
+    } else {
+        $sql = "UPDATE usuaris SET
+            nom = ?,
+            cognoms = ?,
+            email = ?,
+            codi_postal = ?,
+            direccio = ?,
+            aniversari = ?,
+            img_url = ?
+            WHERE id_user = ?";
+
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param(
+            "sssssssi",
+            $nom,
+            $cognoms,
+            $email,
+            $codi_postal,
+            $direccio,
+            $aniversari,
+            $img_url,
+            $id
+        );
     }
+
+    $ok = $stmt->execute();
+    $stmt->close();
+
+    return $ok;
+}

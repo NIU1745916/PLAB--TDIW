@@ -26,15 +26,7 @@ if (session_status() !== PHP_SESSION_ACTIVE) session_start();
         if (strlen($password) < 8) {
             $errors[] = "La contrasenya ha de tenir almenys 8 caràcters.";
         }
-        if (strlen($direccio) > 30) {
-            $errors[] = "La direcció no pot tenir més de 30 caràcters.";
-        }
-        if (strlen($codi_postal) != 8) {
-            $errors[] = "El codi postal ha de tenir 8 caràcters";
-        }
-        if (!is_numeric($codi_postal)) {
-            $errors[] = "El codi postal ha de ser números";
-        }
+
         // Només consultem la BD si les dades són correctes
         if (empty($errors)) {
             $usuari = get_usuari_per_email($email);

@@ -687,3 +687,106 @@ header .buscador button {
         margin-left: 8px;
     }
 }
+
+
+
+/* =====================================
+   ESTILO DEL REGISTRO
+===================================== */
+
+.login-form {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px;
+    background-color: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(29, 28, 43, 0.12);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.login-form h2 {
+    color: #1d1c2b;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.login-form p {
+    text-align: center;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.login-form label {
+    font-weight: bold;
+    color: #1d1c2b;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.login-form input:focus {
+    outline: 2px solid #b98b61;
+    border-color: #b98b61;
+}
+
+.login-form button {
+    padding: 13px;
+    border: none;
+    border-radius: 6px;
+    background-color: #b98b61;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.login-form button:hover {
+    background-color: #966b45;
+}
+
+.login-form a {
+    color: #966b45;
+    text-align: center;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.login-form a:hover {
+    text-decoration: underline;
+}
+
+/* Mensajes de error */
+
+.errors {
+    max-width: 650px;
+    margin: 20px auto;
+    padding: 15px 35px;
+    color: #b00020;
+    background-color: #fff0f0;
+    border-radius: 8px;
+}
+
+/* Fondo de la página */
+
+.contingut:has(.login-form) {
+    background-color: #fae9dc;
+    padding: 20px;
+}
+
+/* Adaptación móvil */
+
+@media (max-width: 600px) {
+    .login-form {
+        margin: 20px auto;
+        padding: 22px;
+    }
+}
